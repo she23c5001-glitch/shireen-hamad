@@ -1,0 +1,36 @@
+<h1>{{ route.origin }} → {{ route.destination }}</h1>
+
+<p>Duration: {{ route.duration }} minutes</p>
+
+<h3>Passengers</h3>
+
+<ul>
+
+{% for user in route.passengers.all %}
+
+<li>{{ user.username }}</li>
+
+{% empty %}
+
+<li>No passengers</li>
+
+{% endfor %}
+
+</ul>
+
+
+{% if user.is_authenticated %}
+    {% if user in route.passengers.all %}
+        <form method="post" action="{% url 'unbook' route.id %}">
+            {% csrf_token %}
+            <button>Unbook</button>
+        </form>
+    {% else %}
+        <form method="post" action="{% url 'book' route.id %}">
+            {% csrf_token %}
+            <button>Book</button>
+        </form>
+    {% endif %}
+{% else %}
+    <a href="/accounts/login/">Login to book</a>
+{% endif %}

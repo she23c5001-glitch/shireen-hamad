@@ -1,0 +1,20 @@
+<h1>Routes</h1>
+
+<ul>
+
+{% for route in routes %}
+
+<li>
+
+<a href="{% url 'route' route.id %}">
+{{ route.origin }} → {{ route.destination }}
+</a>
+
+({{ route.duration }} minutes)
+
+</li>
+
+{% endfor %}
+
+</ul>
+
